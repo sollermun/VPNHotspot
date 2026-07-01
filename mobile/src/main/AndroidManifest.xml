@@ -41,6 +41,12 @@
     <uses-permission-sdk-23 android:name="android.permission.WRITE_SECURE_SETTINGS"/>
     <uses-permission-sdk-23 android:name="android.permission.WRITE_SETTINGS"/>
 
+    <permission
+        android:name="be.mygod.vpnhotspot.permission.AUTOMATION"
+        android:label="@string/permission_automation"
+        android:description="@string/permission_automation_description"
+        android:protectionLevel="signature" />
+
     <queries>
         <intent>
             <action android:name="android.net.ITetheringConnector" />
@@ -211,6 +217,24 @@
                 <action android:name="android.intent.action.BOOT_COMPLETED"/>
                 <action android:name="android.intent.action.LOCKED_BOOT_COMPLETED" />
                 <action android:name="android.intent.action.MY_PACKAGE_REPLACED" />
+            </intent-filter>
+        </receiver>
+        <receiver
+            android:name=".AutomationReceiver"
+            android:directBootAware="true"
+            android:exported="true"
+            android:permission="be.mygod.vpnhotspot.permission.AUTOMATION">
+            <intent-filter>
+                <action android:name="be.mygod.vpnhotspot.action.START_TETHERING" />
+            </intent-filter>
+            <intent-filter>
+                <action android:name="be.mygod.vpnhotspot.action.STOP_TETHERING" />
+            </intent-filter>
+            <intent-filter>
+                <action android:name="be.mygod.vpnhotspot.action.START_ROUTING" />
+            </intent-filter>
+            <intent-filter>
+                <action android:name="be.mygod.vpnhotspot.action.STOP_ROUTING" />
             </intent-filter>
         </receiver>
 

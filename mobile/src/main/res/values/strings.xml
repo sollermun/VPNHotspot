@@ -281,6 +281,9 @@
     <string name="settings_service_auto_start">Auto start services</string>
     <string name="settings_service_auto_start_summary">Restore services if they were running before device reboot or app
         update</string>
+    <string name="settings_automation_remote_control">Allow remote control apps</string>
+    <string name="settings_automation_remote_control_summary">Allow apps like Tasker to control VPN Hotspot through
+        automation broadcasts</string>
     <string name="settings_service_repeater_supplicant_mode_warning">Short network names may require Supplicant mode</string>
     <string name="settings_service_temp_hotspot_use_system">Use system configuration for temporary hotspot</string>
     <string name="settings_service_temp_hotspot_use_system_summary">Will conflict with other apps using local only
@@ -336,6 +339,8 @@
 
     <string name="failure_reason_unknown">unknown #%d</string>
     <string name="permission_missing">Permission missing</string>
+    <string name="permission_automation">Control VPN Hotspot</string>
+    <string name="permission_automation_description">Allows the app to control VPN Hotspot through automation broadcasts</string>
 
     <string name="configuration_view">Wi\u2011Fi configuration</string>
     <string name="configuration_invalid">Possibly invalid configuration</string>

@@ -63,6 +63,7 @@ import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import be.mygod.librootkotlinx.io.awaitExit
 import be.mygod.vpnhotspot.App.Companion.app
+import be.mygod.vpnhotspot.AutomationReceiver
 import be.mygod.vpnhotspot.BootReceiver
 import be.mygod.vpnhotspot.BuildConfig
 import be.mygod.vpnhotspot.LocalOnlyHotspotService
@@ -135,6 +136,9 @@ fun SettingsScreen(snackbarHostState: SnackbarHostState) {
     val useSystemTempHotspot by if (inspectionMode) {
         remember { mutableStateOf(false) }
     } else rememberPreferenceBoolean(LocalOnlyHotspotService.KEY_USE_SYSTEM, false)
+    val allowRemoteControl by if (inspectionMode) {
+        remember { mutableStateOf(false) }
+    } else rememberPreferenceBoolean(AutomationReceiver.KEY_ALLOW_REMOTE_CONTROL, false)
 
     if (!inspectionMode) {
         LaunchedEffect(Unit) {
@@ -328,6 +332,19 @@ fun SettingsScreen(snackbarHostState: SnackbarHostState) {
                         if (!inspectionMode) {
                             app.pref.edit { putBoolean(BootReceiver.KEY, enabled) }
                             scope.launch { BootReceiver.onUserSettingUpdated(enabled) }
+                        }
+                    },
+                )
+            }
+            row(R.string.settings_automation_remote_control) {
+                SwitchPreferenceRow(
+                    icon = R.drawable.ic_settings,
+                    title = R.string.settings_automation_remote_control,
+                    summary = stringResource(R.string.settings_automation_remote_control_summary),
+                    checked = allowRemoteControl,
+                    onCheckedChange = { enabled ->
+                        if (!inspectionMode) {
+                            app.pref.edit { putBoolean(AutomationReceiver.KEY_ALLOW_REMOTE_CONTROL, enabled) }
                         }
                     },
                 )
